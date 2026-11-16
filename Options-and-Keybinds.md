@@ -28,7 +28,7 @@ You can rebind any key under **Options > Controls > Key Binds > Reimagined Intro
 Open the **Intro Packs** screen (**`F8`** or **Options > Reimagined Intro...**) to switch between **Installed** and **Online** packs:
 
 1. **Online Marketplace (`Online` tab):**
-   - Browse official and community packs, type in the search bar to filter by name/author, and click **Install**.
+   - Browse official and community packs, type in the search bar to filter by name/author, and click **Download**.
    - Click the refresh button (**`🗘`**) to check for newly added packs.
 2. **Direct URL (`Online` tab > `+ URL`):**
    - Paste any direct `.zip` link (such as a GitHub Release link) and click **Download & Install** *(max `512 MB`)*.
@@ -40,14 +40,13 @@ Open the **Intro Packs** screen (**`F8`** or **Options > Reimagined Intro...**) 
 - **Select** *(or click the card)*: Makes the pack active.
 - **Preview**: Plays the pack's startup intro right away.
 - **`✕` (Red button)**: Uninstalls a custom pack from your `intros` folder *(the built-in **Reimagined Intro** pack cannot be removed)*.
-- **Hover any card**: Shows version, resolution, FPS, file size, included features (`Intro`, `Loop`, `Audio`, `Panorama`), and description.
+- **Hover any card**: Shows version, resolution, FPS, file size, included features (`Intro`, `Title Screen`, `Audio`), and description.
 
 ## All Options Explained
 
 Press **`F7`** on the Title Screen (or click **Options...** inside the Intro Packs screen) to open **Reimagined Intro Options**.
 
-<!-- TODO: Replace with a full screenshot of the Reimagined Intro Options screen -->
-![Reimagined Intro Options Overview](REPLACE_WITH_OPTIONS_OVERVIEW_IMAGE_URL)
+![Reimagined Intro Options Overview](https://cdn.modrinth.com/data/cached_images/dced7adb41ec9d9658db19f1ea4c4d657bc2a4bc_0.webp)
 
 ### Startup Intro
 - **Values:** `Yes` *(default)* / `No`
@@ -63,7 +62,7 @@ Press **`F7`** on the Title Screen (or click **Options...** inside the Intro Pac
 
 | Before (`Static`) | After (`Animated`) |
 | :---: | :---: |
-| ![Title Screen Static](REPLACE_WITH_TITLE_SCREEN_BEFORE_URL) | ![Title Screen Animated](REPLACE_WITH_TITLE_SCREEN_AFTER_URL) |
+| ![Title Screen Static](https://i.ibb.co/NdyPBPTm/before.png) | ![Title Screen Animated](https://i.ibb.co/gbYd7tXs/after.webp) |
 
 ### Skip Prompt
 - **Values:** `Yes` *(default)* / `No`
@@ -71,7 +70,7 @@ Press **`F7`** on the Title Screen (or click **Options...** inside the Intro Pac
 
 | Before (`No` — Hidden) | After (`Yes` — Shown) |
 | :---: | :---: |
-| ![Skip Prompt Hidden](REPLACE_WITH_SKIP_PROMPT_BEFORE_URL) | ![Skip Prompt Shown](REPLACE_WITH_SKIP_PROMPT_AFTER_URL) |
+| ![Skip Prompt Hidden](https://i.ibb.co/0VZMtvtV/hidden.png) | ![Skip Prompt Shown](https://i.ibb.co/qM4bK8c5/show.png) |
 
 ### Options Button
 - **Values:** `Shown` *(default)* / `Hidden`
@@ -79,7 +78,7 @@ Press **`F7`** on the Title Screen (or click **Options...** inside the Intro Pac
 
 | Before (`Shown`) | After (`Hidden`) |
 | :---: | :---: |
-| ![Options Button Shown](REPLACE_WITH_OPTIONS_BTN_BEFORE_URL) | ![Options Button Hidden](REPLACE_WITH_OPTIONS_BTN_AFTER_URL) |
+| ![Options Button Shown](https://i.ibb.co/PvnZ4MLH/before.png) | ![Options Button Hidden](https://i.ibb.co/CKMz1HY5/after.png) |
 
 ### Intro Volume
 - **Values:** `0%` – `100%` *(default `100%`)*
