@@ -26,7 +26,7 @@ my_intro_pack.zip   (or folder)
     ├── panorama_3.png
     ├── panorama_4.png
     ├── panorama_5.png
-    └── panorama_overlay.png # Optional dark/gradient overlay over the panorama
+    └── panorama_overlay.png
 ```
 
 > **ZIP Wrapping Note:** It's completely fine if your `.zip` contains one outer folder (e.g. `my_intro_pack/intro_pack.json`) — Reimagined Intro automatically locates `intro_pack.json` and loads relative paths from there.
