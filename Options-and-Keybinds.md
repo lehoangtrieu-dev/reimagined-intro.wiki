@@ -96,7 +96,8 @@ If high-resolution (`1440p`) packs feel laggy on your PC or use too much memory,
 - **`✕` (Clear Button):**
   - Resets both **Resolution** and **FPS** back to **`Max`** and deletes cached downscaled files to free disk space.
 
-## Config File & Upgrading from v2
+## Config File, Mod Compatibility & Upgrading from v2
 
 - **Config Location:** Settings are stored in `.minecraft/config/reimagined-intro.json`.
+- **Mod Compatibility (`4.1.0+`):** Compatible with loading/fade-removal mods such as **RRLS (Remove Reloading Screen)** and **Fadeless** — Reimagined Intro plays on initial startup while leaving mid-game resource pack and server pack reloads untouched.
 - **Upgrading from v2 (FancyMenu):** Reimagined Intro `3.0.0+` is completely standalone. If old v2 FancyMenu layouts are detected on startup, a built-in migration prompt will offer to disable them cleanly so screens do not overlap.

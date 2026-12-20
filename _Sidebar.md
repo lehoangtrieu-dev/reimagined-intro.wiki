@@ -8,9 +8,10 @@
 * **[Creating & Submitting Packs](Creating-and-Submitting-Packs)**
   * [Folder Structure](Creating-and-Submitting-Packs#1-folder-structure)
   * [`intro_pack.json`](Creating-and-Submitting-Packs#2-writing-intro_packjson)
-  * [FFmpeg & Pack Scripts](Creating-and-Submitting-Packs#3-ffmpeg-commands--auto-build-scripts)
-  * [Testing Locally](Creating-and-Submitting-Packs#4-testing-your-pack-locally)
-  * [Submit to Marketplace](Creating-and-Submitting-Packs#5-submitting-to-the-online-marketplace)
+  * [GUI-Scaled Title Animations](Creating-and-Submitting-Packs#3-gui-scaled-title-animations-410)
+  * [FFmpeg & Pack Scripts](Creating-and-Submitting-Packs#4-ffmpeg-commands--auto-build-scripts)
+  * [Testing Locally](Creating-and-Submitting-Packs#5-testing-your-pack-locally)
+  * [Submit to Marketplace](Creating-and-Submitting-Packs#6-submitting-to-the-online-marketplace)
 
 ### Quick Links
 

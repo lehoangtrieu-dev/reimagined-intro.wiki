@@ -15,6 +15,11 @@ my_intro_pack.zip   (or folder)
 │   ├── frame_0001.jpg
 │   ├── frame_0002.jpg
 │   └── ...
+├── title/                   # Optional (4.1.0+): GUI-scaled title animation sprite sheet
+│   ├── sheet.png            # Transparent PNG sprite sheet drawn over intro/
+│   └── background/          # Optional: clean title-free frames for <4.1.0 compatibility
+│       ├── frame_0061.jpg
+│       └── ...
 ├── loop/                    # Optional: Title Screen loop frames (plays continuously)
 │   ├── frame_0001.jpg
 │   ├── frame_0002.jpg
@@ -37,6 +42,7 @@ my_intro_pack.zip   (or folder)
 | :--- | :---: | :--- | :--- |
 | `intro_pack.json` | **Required** | Pack card info & playback speed | Valid UTF-8 JSON (see [Section 2](#2-writing-intro_packjson)). |
 | `intro/` | Optional | **[Startup Intro](Options-and-Keybinds#startup-intro)** | `.jpg`, `.jpeg`, or `.png` frames sorted **alphabetically**. Always zero-pad numbers (`frame_0001.jpg`, `frame_0002.jpg`...) so frame 10 doesn't play before frame 2! |
+| `title/` | Optional *(4.1.0+)* | **GUI-Scaled Title Animation** | Transparent sprite sheet at `title/sheet.png` (configured via `title_animation` in `intro_pack.json`) plus optional clean replacement frames in `title/background/`. Only used on packs **without** a `loop/` folder (see [Section 3](#3-gui-scaled-title-animations-410)). |
 | `loop/` | Optional | **[Title Screen: Animated](Options-and-Keybinds#title-screen)** | Same frame rules as `intro/`. Loops smoothly from last frame back to first. |
 | `audio.ogg` | Optional | **[Intro Volume](Options-and-Keybinds#intro-volume)** | **Must be `.ogg` (Ogg Vorbis)** — `.mp3` / `.wav` will not play. Also checked at `intro/audio.ogg` or `intro/sound.ogg`. |
 | `thumbnail.png` | Recommended | Pack card preview in **Intro Packs** | `16:9` recommended (`1280x720` or `1920x1080`). Falls back to `thumbnail.jpg` or `pack.png`. |
@@ -72,10 +78,74 @@ Create a file named `intro_pack.json` in the root of your pack:
 | `version` | String | Recommended | Version string such as `"1.0.0"`. |
 | `description` | String | Recommended | 1–2 short sentences shown when hovering over the pack card. |
 | `fps` | Integer | **Important** | Must be between `1` and `120` (defaults to `30`). **Match this to the exact FPS you exported your frames at**, otherwise `audio.ogg` and video will drift out of sync! |
+| `title_animation` | Object | Optional *(4.1.0+)* | Configures a GUI-scaled transparent title sprite sheet (`title/sheet.png`) that blends cleanly into the vanilla Minecraft logo (see [Section 3](#3-gui-scaled-title-animations-410)). |
 
-> **Note:** Do not add `"official": true` to community packs — that badge is reserved for official packs in the marketplace.
+> **Note:** Official pack badges are controlled exclusively by the Online Marketplace registry (plus the built-in default pack). Any `"official"` field in `intro_pack.json` is ignored.
 
-## 3. FFmpeg Commands & Auto-Build Scripts
+## 3. GUI-Scaled Title Animations *(4.1.0+)*
+
+Starting in **Reimagined Intro 4.1.0**, a startup pack can overlay a transparent PNG sprite sheet (`title/sheet.png`) on top of its `intro/` frames and hand off smoothly to Minecraft's vanilla Title Screen logo. Because the sprite sheet renders in **GUI units**, it stays properly aligned at **every GUI scale** even when the 16:9 background crops on ultrawide or tall windows.
+
+> **Important:** `title_animation` is only active on intro-only packs (packs **without** a `loop/` folder). Packs that include a `loop/` folder continue using their animated Title Screen loop as before.
+
+### Example
+
+Place a transparent PNG at `title/sheet.png` next to `intro/` in your `.zip` or pack folder, then add a `title_animation` block to `intro_pack.json`. The example below uses 5 cells from a 3-column, 2-row sheet (requires an intro lasting at least `2.7` seconds):
+
+```json
+{
+  "id": "sample_title",
+  "name": "Sample Title",
+  "author": "YourName",
+  "version": "1.0.0",
+  "fps": 30,
+  "title_animation": {
+    "columns": 3,
+    "rows": 2,
+    "frames": 5,
+    "fps": 10,
+    "width": 256,
+    "height": 64,
+    "offset_x": 0,
+    "offset_y": -8,
+    "start_ms": 2000,
+    "handoff_ms": 2500,
+    "blend_ms": 200
+  }
+}
+```
+
+### `title_animation` Field Reference
+
+| Field | Type | Rules | Description |
+| :--- | :---: | :--- | :--- |
+| `columns` | Integer | `> 0` | Number of columns in `title/sheet.png`. PNG width must divide evenly by `columns`. |
+| `rows` | Integer | `> 0` | Number of rows in `title/sheet.png`. PNG height must divide evenly by `rows`. |
+| `frames` | Integer | `1` to `columns × rows` | Total animated cells to play (left to right, then top to bottom). Unused cells go at the end. |
+| `fps` | Integer | `1` to `120` | Playback frame rate of the sprite sheet (independent from the intro's `fps`). Plays once and holds the last frame. |
+| `width` | Integer | `> 0` | Rendered width of each cell in Minecraft GUI units. |
+| `height` | Integer | `> 0` | Rendered height of each cell in Minecraft GUI units. |
+| `offset_x` | Integer | Any integer | Horizontal offset in GUI units from horizontal center (positive moves right). |
+| `offset_y` | Integer | Any integer | Vertical offset in GUI units from the vanilla logo's top edge (positive moves down). |
+| `start_ms` | Integer | `>= 0` | Absolute millisecond timestamp from the start of the intro when the sheet begins playing. |
+| `handoff_ms` | Integer | `> start_ms` | Absolute millisecond timestamp when the vanilla Minecraft logo begins blending in over the sheet. |
+| `blend_ms` | Integer | `>= 0`, `handoff_ms + blend_ms <= intro duration` | Duration of the smoothstep cross-fade into the vanilla logo. Use `0` for an instant switch. |
+
+### Grid, Placement & Timing Tips
+
+- **Grid:** Use equal-sized cells arranged left-to-right, then top-to-bottom. Both `imageWidth % columns` and `imageHeight % rows` must equal `0`.
+- **Placement:** Each cell is horizontally centered with its top aligned to the vanilla logo's top edge (`DEFAULT_HEIGHT_OFFSET`). For example, with a `256 × 64` cell at `"offset_y": -8`, place the `256 × 44` vanilla Minecraft logo region `8` GUI units below the top of the cell so there is room above it for motion or glow.
+- **Timing & Blend:** During `blend_ms`, the vanilla logo fades in smoothly over the sprite sheet, and the sheet disappears once the blend finishes. Match your final pose cleanly to the vanilla logo, keep extra effects clear of the blend window, and make sure `handoff_ms + blend_ms` finishes before the intro ends.
+
+### Supporting Older Clients (`title/background/`)
+
+- **Targeting `4.1.0+` only:** Keep title-free background frames directly in `intro/`.
+- **Supporting older mod versions (`4.0.x`) too:** Keep the baked-in title animation inside `intro/`, and put clean title-free copies of **only the affected frames** inside `title/background/` using **matching filenames**.
+  - For example, `title/background/frame_0061.jpg` automatically replaces `intro/frame_0061.jpg` on `4.1.0+` clients when `title/sheet.png` loads successfully.
+  - Include clean copies all the way through the **last intro frame** so the Title Screen fade-in never reveals a second baked-in logo underneath the vanilla logo.
+- **Safe Fallback:** If `title/sheet.png` is missing, its dimensions do not divide evenly by `columns`/`rows`, or the timeline settings are invalid, Reimagined Intro logs a warning and falls back cleanly to the ordinary `intro/` frames.
+
+## 4. FFmpeg Commands & Auto-Build Scripts
 
 You need [FFmpeg](https://ffmpeg.org/download.html) installed to turn video files (`.mp4`, `.mov`, `.mkv`, `.webm`) into frame sequences and `.ogg` audio.
 
@@ -279,20 +349,22 @@ ffmpeg -ss 00:00:02 -i intro.mp4 -vf "scale=1280:720:force_original_aspect_ratio
 
 > **Pro Tip:** Check the last few frames of `intro/` and delete any solid-black frames at the end so the transition from your intro into the Title Screen feels seamless!
 
-## 4. Testing Your Pack Locally
+## 5. Testing Your Pack Locally
 
 1. Launch Minecraft and open **Intro Packs** (`F8` or **Options > Reimagined Intro...**).
 2. On the **Installed** tab, click **Open Folder** to open `.minecraft/intros/`.
 3. Put your pack **folder** or **`.zip`** inside `.minecraft/intros/`.
 4. Back in Minecraft, click the Refresh button (**`🗘`**).
-5. Check your card thumbnail & hover tooltip, click **Preview** to test the intro & audio sync, and check the Title Screen to verify your `loop/` (or `panorama/`) works cleanly.
+5. Check your card thumbnail & hover tooltip, click **Preview** (or press **`F6`**) to test the intro & audio sync, and check the Title Screen to verify your `loop/` (or `panorama/`) works cleanly.
+   - If your pack uses `title_animation`, test with **`F6`** at **at least two different GUI scales** to confirm the sprite sheet aligns with the vanilla logo!
 
 ### Quick Troubleshooting
 - **Frames play in the wrong order:** Make sure filenames are zero-padded (`frame_0001.jpg`, `frame_0002.jpg`... not `frame_1.jpg`).
 - **Audio goes out of sync:** Check that `"fps"` in `intro_pack.json` matches the `-r <fps>` rate you used when exporting frames.
 - **No sound plays:** Confirm the file is Ogg Vorbis (`.ogg`), not a renamed `.mp3` or `.wav`.
+- **Title animation doesn't appear:** Make sure your pack has **no `loop/` folder**, `title/sheet.png` dimensions divide evenly by `columns` and `rows`, and `handoff_ms + blend_ms` does not exceed your total intro length (check `latest.log` for any validation warning).
 
-## 5. Submitting to the Online Marketplace
+## 6. Submitting to the Online Marketplace
 
 Once your `.zip` works cleanly in Reimagined Intro `4.0.0+`:
 

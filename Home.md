@@ -7,7 +7,7 @@
 | Guide | Who it's for | What you'll find inside |
 | :--- | :--- | :--- |
 | **[Options and Keybinds](Options-and-Keybinds)** | **Players** | How to open menus, keybinds (`F6` / `F7` / `F8`), installing packs, every setting explained (with screenshots), and lag-reduction tips. |
-| **[Creating and Submitting Packs](Creating-and-Submitting-Packs)** | **Pack Creators** | Pack folder structure, `intro_pack.json` guide, `ffmpeg` export commands, local testing, and submitting to the Online Marketplace. |
+| **[Creating and Submitting Packs](Creating-and-Submitting-Packs)** | **Pack Creators** | Pack folder structure, `intro_pack.json`, GUI-scaled title animations (`4.1.0+`), `ffmpeg` export scripts, local testing, and submitting to the Online Marketplace. |
 
 ## Quick Start for Players
 
